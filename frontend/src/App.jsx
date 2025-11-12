@@ -531,8 +531,8 @@ function App() {
                   team?.map((curElem) => (
                     <div onClick=
                       {() => {
-                         setTeamModel(true);
-                         setMemberDetail(curElem);
+                        setTeamModel(true);
+                        setMemberDetail(curElem);
                       }}
                       class="team-card" style={{ backgroundImage: `url(${curElem?.img})` }}>
                       <div class="team-photo">
@@ -561,9 +561,10 @@ function App() {
                 <h3>Our Advisory Panel</h3>
                 <div class="advisory-card">
                   <div class="advisor-photo">
-                    <div class="photo-placeholder">
+                    <img src="./img/Mala_mam.jpeg" alt="advisor" style={{ height: '100%', width: '100%', borderRadius: '50%' }} />
+                    {/* <div class="photo-placeholder">
                       <i class="fas fa-user-md"></i>
-                    </div>
+                    </div> */}
                   </div>
                   <div class="advisor-info">
                     <h4>Dr. Mala Airun</h4>
@@ -587,6 +588,7 @@ function App() {
                     <button className="team-modal-close" onClick={() => setShowModal(false)}>
                       &times;
                     </button>
+                    <img className='team-photo-model' src='./img/Mala_mam.jpeg' alt='advisor' />
                     <h3>Dr. Mala Airun</h3>
                     <p><b>Clinical Director &amp; Healthcare Strategist</b></p>
                     <p>Dr. Mala Airun is a highly respected healthcare leader with extensive experience as a <b>Clinical
