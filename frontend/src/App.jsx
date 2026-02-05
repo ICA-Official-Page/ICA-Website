@@ -60,6 +60,7 @@ function App() {
   const [showModal, setShowModal] = useState(false);
   const [teamModel, setTeamModel] = useState(false);
   const [memberDetail, setMemberDetail] = useState({});
+  const [expandAdvisor, setExpandAdvisor] = useState(false);
 
   useEffect(() => {
     if (showModal) {
@@ -556,67 +557,58 @@ function App() {
               </div>
 
               {/* <!-- Advisory Panel --> */}
-              <div className={showModal ? 'advisor-blur-bg' : ''}></div>
               <div class="advisory-section">
                 <h3>Our Advisory Panel</h3>
-                <div class="advisory-card">
+                <div className={`advisory-card ${expandAdvisor ? 'expanded' : ''}`}>
                   <div class="advisor-photo">
-                    <img src="./img/Mala_mam.jpeg" alt="advisor" style={{ height: '100%', width: '100%', borderRadius: '50%' }} />
-                    {/* <div class="photo-placeholder">
-                      <i class="fas fa-user-md"></i>
-                    </div> */}
+                    <img src="./img/Mala_mam.jpeg" alt="advisor" style={{ height: '120px', width: '120px', borderRadius: '50%' }} />
                   </div>
                   <div class="advisor-info">
                     <h4>Dr. Mala Airun</h4>
                     <p class="advisor-role">Clinical Director & Healthcare Strategist</p>
                     <p>Graduate of SMS Medical College, Jaipur, with extensive experience in hospital
                       administration, clinical governance, and strategic planning.</p>
+                    {expandAdvisor && (
+                      <div className='advisor-expanded-content'>
+                        <p><b>Clinical Director &amp; Healthcare Strategist</b></p>
+                        <p>Dr. Mala Airun is a highly respected healthcare leader with extensive experience as a <b>Clinical
+                          Director</b> and <b>hospital operations strategist</b>. A graduate of <b>SMS Medical College, Jaipur</b>, she
+                          has built a distinguished career in the <b>hospital and healthcare industry</b>, excelling in
+                          <b>operations management, clinical governance, and strategic planning</b>.</p>
+                        <p>Her expertise spans across:
+                          <li>Hospital Administration &amp; Operations Management</li>
+                          <li>Strategic Healthcare Planning &amp; Policy Implementation</li>
+                          <li>Quality Assurance and Patient Safety in Hospitals</li>
+                          <li>Training &amp; Mentorship of Healthcare Professionals</li>
+                        </p>
+                        <hr />
+                        <p>With a proven track record of leading large healthcare teams and driving efficiency in
+                          hospital ecosystems, Dr. Mala provides invaluable guidance to Impetus Consulting. Her
+                          insights help us design <b>AI-driven hospital solutions, patient management systems, and
+                            quality tools</b> that are not only technologically advanced but also clinically relevant and
+                          compliant with industry standards.</p>
+                        <p>By combining her <b>clinical expertise and administrative acumen</b>, Dr. Mala ensures that
+                          Impetus products meet the dual goals of <b>operational excellence and patient-centric care</b>.</p>
+                        <p><b>Guiding Us Towards Smarter Healthcare</b>
+                          Our Advisory Panel acts as a bridge between <b>medical excellence and technological
+                            innovation</b>. With experts like <b>Dr. Mala Airun</b>, we are constantly refining our solutions to
+                          ensure that they add real value to hospitals, clinics, and healthcare professionals across
+                          India.</p>
+                      </div>
+                    )}
                     <div className='advisor-viewmore'>
                       <button className='btn btn-outline'
-                        onClick={() => setShowModal(true)}
-                        onMouseEnter={() => setShowModal(true)}
-                      >View More</button>
+                        onClick={() => setExpandAdvisor(!expandAdvisor)}
+                      >
+                        {expandAdvisor ? 'View Less' : 'View More'}
+                      </button>
                     </div>
                   </div>
 
                 </div>
               </div>
 
-              {showModal && (
-                <div className="team-modal">
-                  <div className="team-modal-content">
-                    <button className="team-modal-close" onClick={() => setShowModal(false)}>
-                      &times;
-                    </button>
-                    <img className='team-photo-model' src='./img/Mala_mam.jpeg' alt='advisor' />
-                    <h3>Dr. Mala Airun</h3>
-                    <p><b>Clinical Director &amp; Healthcare Strategist</b></p>
-                    <p>Dr. Mala Airun is a highly respected healthcare leader with extensive experience as a <b>Clinical
-                      Director</b> and <b>hospital operations strategist</b>. A graduate of <b>SMS Medical College, Jaipur</b>, she
-                      has built a distinguished career in the <b>hospital and healthcare industry</b>, excelling in
-                      <b>operations management, clinical governance, and strategic planning</b>.</p>
-                    <p>Her expertise spans across:
-                      <li>Hospital Administration &amp; Operations Management</li>
-                      <li>Strategic Healthcare Planning &amp; Policy Implementation</li>
-                      <li>Quality Assurance and Patient Safety in Hospitals</li>
-                      <li>Training &amp; Mentorship of Healthcare Professionals</li>
-                    </p>
-                    <hr />
-                    <p>With a proven track record of leading large healthcare teams and driving efficiency in
-                      hospital ecosystems, Dr. Mala provides invaluable guidance to Impetus Consulting. Her
-                      insights help us design <b>AI-driven hospital solutions, patient management systems, and
-                        quality tools</b> that are not only technologically advanced but also clinically relevant and
-                      compliant with industry standards.</p>
-                    <p>By combining her <b>clinical expertise and administrative acumen</b>, Dr. Mala ensures that
-                      Impetus products meet the dual goals of <b>operational excellence and patient-centric care</b>.</p>
-                    <p><b>Guiding Us Towards Smarter Healthcare</b>
-                      Our Advisory Panel acts as a bridge between <b>medical excellence and technological
-                        innovation</b>. With experts like <b>Dr. Mala Airun</b>, we are constantly refining our solutions to
-                      ensure that they add real value to hospitals, clinics, and healthcare professionals across
-                      India.</p>
-                  </div>
-                </div>
-              )}
+
 
               {teamModel && (
                 <div className="team-modal">

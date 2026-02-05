@@ -985,9 +985,79 @@ body.team-modal-open {
     box-shadow: var(--shadow-light);
     display: flex;
     gap: 2rem;
-    align-items: center;
-    max-width: 800px;
+    align-items: flex-start;
+    /* max-width: 800px; */
     margin: 0 auto;
+    transition: box-shadow var(--transition-medium);
+}
+
+.advisor-top {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    width: 100%;
+}
+
+.advisor-photo {
+    min-width: 120px;
+    height: 120px;
+    background: var(--gradient-primary);
+    border-radius: 50%;
+    flex-shrink: 0;
+    /* 🔥 MOST IMPORTANT */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.advisor-expanded-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+    opacity: 0;
+}
+
+
+.advisory-card.expanded .advisor-expanded-content {
+    max-height: 1000px;
+    /* enough for content */
+    opacity: 1;
+    margin-top: 1.5rem;
+}
+
+
+/* .advisory-card.expanded .advisor-photo {
+    min-width: unset;
+    width: 100%;
+    margin: 0 -2rem -2rem -2rem;
+    border-radius: 20px 20px 0 0;
+    height: 250px;
+} */
+
+.advisory-card.expanded .advisor-info {
+    padding: 0;
+}
+
+.advisor-expanded-content {
+    margin-top: 1.5rem;
+    color: var(--medium-gray);
+    line-height: 1.6;
+}
+
+.advisor-expanded-content p {
+    margin-bottom: 1rem;
+    color: var(--medium-gray);
+}
+
+.advisor-expanded-content hr {
+    margin: 1.5rem 0;
+    border: none;
+    border-top: 1px solid var(--light-gray);
+}
+
+.advisor-expanded-content li {
+    margin-left: 1.5rem;
+    margin-bottom: 0.5rem;
 }
 
 .advisor-photo {
@@ -1027,6 +1097,7 @@ body.team-modal-open {
     filter: blur(5px);
     transition: filter 0.3s;
 }
+
 
 body.modal-open {
     overflow: hidden;
@@ -1499,6 +1570,7 @@ footer {
     }
 
     .advisory-card {
+        align-items: center;
         flex-direction: column;
         text-align: center;
     }
