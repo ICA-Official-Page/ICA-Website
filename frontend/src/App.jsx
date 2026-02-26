@@ -247,12 +247,15 @@ function App() {
                   {/* <span>Impetus Consulting Associate Pvt.Ltd.</span> */}
                 </a>
               </div>
-              <ul className={`nav-menu ${menuActive ? "active" : ""}`} id="nav-menu">
+              <ul className={`nav-menu ${menuActive ? "active" : ""}`} style={{ alignItems: 'center' }} id="nav-menu">
                 {/* <li><a href="#home" className="nav-link" onClick={handleNavLinkClick}>Home</a></li> */}
                 <li><a href="#about" className="nav-link" onClick={handleNavLinkClick}>About</a></li>
                 <li><a href="#solutions" className="nav-link" onClick={handleNavLinkClick}>Solutions</a></li>
                 <li><a href="#team" className="nav-link" onClick={handleNavLinkClick}>Team</a></li>
                 <li><a href="#contact" className="nav-link" onClick={handleNavLinkClick}>Contact</a></li>
+                <li>
+                  <a href="./img/demo_ppt.pdf" style={{ padding: '0.45rem 1.5rem' }} class="btn btn-primary">Book a Demo</a>
+                </li>
               </ul>
               <div
                 className={`nav-toggle ${menuActive ? "active" : ""}`}
