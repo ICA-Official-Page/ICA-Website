@@ -13,8 +13,6 @@ import PageLoader from './PageLoader';
 
 function App() {
 
-
-
   // State for mobile menu toggle
   const [menuActive, setMenuActive] = useState(false);
   // State for navbar scrolled
@@ -61,6 +59,7 @@ function App() {
   const [teamModel, setTeamModel] = useState(false);
   const [memberDetail, setMemberDetail] = useState({});
   const [expandAdvisor, setExpandAdvisor] = useState(false);
+  const [enquiryFormOpen, setEnquiryFormOpen] = useState(false);
 
   useEffect(() => {
     if (showModal) {
@@ -92,9 +91,23 @@ function App() {
     message: ''
   });
 
-  // Input change handler
+  // Simple enquiry form state
+  const [enquiryFormData, setEnquiryFormData] = useState({
+    name: '',
+    email: '',
+    phone: ''
+  });
+
+  const [enquiryLoading, setEnquiryLoading] = useState(false);
+
+  // Input change handler for contact form
   const handleChange = (e) => {
     setFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  // Input change handler for enquiry form
+  const handleEnquiryChange = (e) => {
+    setEnquiryFormData(prev => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
   const [notif, setNotif] = useState({ message: '', type: 'info' });
@@ -148,6 +161,80 @@ function App() {
     }
     finally {
       setLoading(false);
+    }
+  };
+
+  // Simple Enquiry Form submission handler
+  const handleEnquirySubmit = async (e) => {
+    e.preventDefault();
+    setEnquiryLoading(true);
+    const { name, email, phone } = enquiryFormData;
+
+    // Validation
+    if (!name || !email || !phone) {
+      showNotify('Please fill in all fields', 'error');
+      setEnquiryLoading(false);
+      return;
+    }
+
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      showNotify('Please enter a valid email', 'error');
+      setEnquiryLoading(false);
+      return;
+    }
+
+    // Phone validation
+    const phoneRegex = /^[0-9]{10}$/;
+    if (!phoneRegex.test(phone.replace(/[^0-9]/g, ''))) {
+      showNotify('Please enter a valid 10-digit phone number', 'error');
+      setEnquiryLoading(false);
+      return;
+    }
+
+    try {
+      const response = await axios.post('https://icaimpetus.com/save-enquiry', 
+        { 
+          name: name.trim(), 
+          email: email.trim(), 
+          phone: phone.trim()
+        }, 
+        {
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          withCredentials: true
+        }
+      );
+
+      if (response.status === 201 && response.data.success) {
+        showNotify(response.data.message || 'Demo enquiry submitted successfully!', 'success');
+        
+        // Reset form
+        setEnquiryFormData({
+          name: '',
+          email: '',
+          phone: ''
+        });
+
+        // Close modal
+        setEnquiryFormOpen(false);
+
+        // Open PPT in new tab
+        setTimeout(() => {
+          window.open('./img/demo_ppt.pdf', '_blank');
+        }, 800);
+
+      } else {
+        showNotify(response.data.error || 'Failed to submit enquiry.', 'error');
+      }
+    } catch (error) {
+      const errorMsg = error.response?.data?.error || 'Error submitting enquiry.';
+      showNotify(errorMsg, 'error');
+      console.error('Enquiry submission error:', error);
+    } finally {
+      setEnquiryLoading(false);
     }
   };
 
@@ -253,8 +340,12 @@ function App() {
                 <li><a href="#solutions" className="nav-link" onClick={handleNavLinkClick}>Solutions</a></li>
                 <li><a href="#team" className="nav-link" onClick={handleNavLinkClick}>Team</a></li>
                 <li><a href="#contact" className="nav-link" onClick={handleNavLinkClick}>Contact</a></li>
-                <li>
+                {/* <li>
                   <a href="./img/demo_ppt.pdf" style={{ padding: '0.45rem 1.5rem' }} class="btn btn-primary">Book a Demo</a>
+                </li> */}
+                <li class="btn btn-primary" style={{ padding: '0.45rem 1.5rem' }} onClick={() => setEnquiryFormOpen(true)}>
+                  {/* <a href="./img/demo_ppt.pdf" style={{ padding: '0.45rem 1.5rem' }} class="btn btn-primary">Book a Demo</a> */}
+                  Book a Demo
                 </li>
               </ul>
               <div
@@ -784,6 +875,99 @@ function App() {
 
         </div >
       </div >
+      {enquiryFormOpen && (
+        <div className="enquiry-modal">
+          <div className="enquiry-modal-content">
+            {/* Header Section */}
+            <div className="enquiry-header">
+              <h2>Book a Demo</h2>
+              <p>Get in touch with our team</p>
+              <button
+                className="enquiry-close-btn"
+                onClick={() => setEnquiryFormOpen(false)}
+                type="button"
+              >
+                ×
+              </button>
+            </div>
+
+            {/* Form Content */}
+            <div className="enquiry-form-content">
+              <form id="enquiryForm" onSubmit={handleEnquirySubmit}>
+
+                {/* Simple 3 Field Form */}
+                <div className="form-section">
+                  <div className="form-row full">
+                    <div className="form-group-enhanced">
+                      <label htmlFor="name">Full Name *</label>
+                      <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        value={enquiryFormData.name}
+                        onChange={handleEnquiryChange}
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div className="form-row full">
+                    <div className="form-group-enhanced">
+                      <label htmlFor="email">Email Address *</label>
+                      <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        value={enquiryFormData.email}
+                        onChange={handleEnquiryChange}
+                        required
+                      />
+                    </div>
+                  </div>
+
+                  <div className="form-row full">
+                    <div className="form-group-enhanced">
+                      <label htmlFor="phone">Mobile Number *</label>
+                      <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        placeholder="10-digit mobile number"
+                        value={enquiryFormData.phone}
+                        onChange={handleEnquiryChange}
+                        required
+                      />
+                      <span className="form-help-text">Format: 10 digits (e.g., 9876543210)</span>
+                    </div>
+                  </div>
+                </div>
+
+              </form>
+            </div>
+
+            {/* Footer with Action Buttons */}
+            <div className="enquiry-footer">
+              <button
+                type="button"
+                className="enquiry-cancel-btn"
+                onClick={() => setEnquiryFormOpen(false)}
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                form="enquiryForm"
+                className={`enquiry-submit-btn ${enquiryLoading ? 'loading' : ''}`}
+                disabled={enquiryLoading}
+              >
+                {enquiryLoading ? 'Submitting...' : 'Submit'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   )
 }
