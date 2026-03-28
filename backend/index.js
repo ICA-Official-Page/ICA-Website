@@ -11,11 +11,13 @@ dotenv.config();
 const app = express();
 
 app.use(cors({
-  origin: "http://103.205.141.41:9000", // add the frontend URI
+  // origin: "http://103.205.141.41:9000", 
+  origin: process.env.FRONTEND_URI,
   credentials: true
 },
 
-)); // add the frontend URI 
+  // )); 
+));
 
 dbConnect();
 
@@ -101,7 +103,8 @@ app.post('/send-mail', async (req, res) => {
 
     const mailOptions = {
       from: `"ICA Website Contact" <${process.env.USER_EMAIL}>`,
-      to: process.env.RECEIVER_EMAIL || process.env.USER_EMAIL, // aapka contact form mail receive karne wala email
+      to: process.env.RECEIVER_EMAIL || process.env.USER_EMAIL,
+      cc: process.env.CC_RECEIVER_EMAIL,
       subject: `Contact Form: ${subject}`,
       html: htmlContentofMail,
       replyTo: email,
@@ -338,6 +341,7 @@ app.post('/save-enquiry', async (req, res) => {
     await transporter.sendMail({
       from: `"Impetus Consulting Associates" <${process.env.USER_EMAIL}>`,
       to: email,
+      // cc: process.env.CC_RECEIVER_EMAIL,
       subject: 'Demo Enquiry Received - Impetus Consulting Associates',
       html: userEmailHtml,
       replyTo: process.env.RECEIVER_EMAIL || process.env.USER_EMAIL
@@ -347,6 +351,7 @@ app.post('/save-enquiry', async (req, res) => {
     await transporter.sendMail({
       from: `"ICA Enquiry System" <${process.env.USER_EMAIL}>`,
       to: process.env.RECEIVER_EMAIL || process.env.USER_EMAIL,
+      cc: process.env.CC_RECEIVER_EMAIL,
       subject: `🔔 New Demo Enquiry: ${name}`,
       html: adminEmailHtml
     });
