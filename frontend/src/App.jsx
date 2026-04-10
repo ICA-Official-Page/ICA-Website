@@ -280,11 +280,11 @@ function App() {
       img: "./img/praveen.png"
     },
     {
-      name: 'Ajay Barman',
+      name: 'Rahul Mehra',
       role: 'Head of Quality & Training',
       description: '8+ years expertise ensuring NABH compliance and developing performance frameworks for hospital operations.',
       expirence: '8+ Years Experience',
-      img: "./img/ajay.jpg"
+      img: "./img/rahul.mehra.jpeg"
     },
     {
       name: 'Rohit Das',
