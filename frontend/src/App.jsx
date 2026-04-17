@@ -651,7 +651,7 @@ function App() {
               </div>
 
               {/* <!-- Advisory Panel --> */}
-              <div class="advisory-section">
+              {/* <div class="advisory-section">
                 <h3>Our Advisory Panel</h3>
                 <div className={`advisory-card ${expandAdvisor ? 'expanded' : ''}`}>
                   <div class="advisor-photo">
@@ -700,7 +700,7 @@ function App() {
                   </div>
 
                 </div>
-              </div>
+              </div> */}
 
 
 
