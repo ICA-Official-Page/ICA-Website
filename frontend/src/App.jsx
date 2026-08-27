@@ -286,13 +286,13 @@ function App() {
       expirence: '8+ Years Experience',
       img: "./img/rahul.mehra.jpeg"
     },
-    {
-      name: 'Rohit Das',
-      role: 'Head of Human Resources',
-      description: '5+ years HR experience specializing in talent acquisition for healthcare technology roles and organizational development.',
-      expirence: '5+ Years Experience',
-      img: "./img/rohit.jpg"
-    }
+    // {
+    //   name: 'Rohit Das',
+    //   role: 'Head of Human Resources',
+    //   description: '5+ years HR experience specializing in talent acquisition for healthcare technology roles and organizational development.',
+    //   expirence: '5+ Years Experience',
+    //   img: "./img/rohit.jpg"
+    // }
   ]);
 
 

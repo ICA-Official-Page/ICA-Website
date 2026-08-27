@@ -872,6 +872,7 @@ body.team-modal-open {
         opacity: 0;
         transform: translateY(-30px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -1151,6 +1152,17 @@ body.team-modal-open {
     flex-direction: column;
     /* Niche content ke liye column layout */
 }
+
+@media (min-width: 717px) and (max-width: 1102px) {
+    .team-card {
+        flex: 0 0 320px;
+        width: 320px;
+        min-width: 320px;
+        max-width: 520px;
+    }
+}
+
+
 
 .team-card:hover {
     transform: translateY(-10px);
