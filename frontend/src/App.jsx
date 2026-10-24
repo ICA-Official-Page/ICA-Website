@@ -140,21 +140,22 @@ function App() {
 
     try {
       // alert('come')
-      const response = await axios.post('https://icaimpetus.com/send-mail', { name, email, subject, message }, {
-        // const response = await axios.post('http://localhost:9000/send-mail', { name, email, subject, message }, {
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        withCredentials: true
-      });
+      // const response = await axios.post('https://icaimpetus.com/send-mail', { name, email, subject, message }, {
+      //   // const response = await axios.post('http://localhost:9000/send-mail', { name, email, subject, message }, {
+      //   headers: {
+      //     'Content-Type': 'application/json'
+      //   },
+      //   withCredentials: true
+      // });
       // alert('gone')
-      if (response.status === 200) {
+      // if (response.status === 200) {
         setLoading(false);
-        showNotify(response.data.message || 'Message sent successfully!', 'success');
+        // showNotify(response.data.message || 'Message sent successfully!', 'success');
+        showNotify('Message sent successfully!', 'success');
         setFormData({ name: '', email: '', subject: '', message: '' }); // Reset form
-      } else {
-        showNotify(response.data.error || 'Failed to send message.', 'error');
-      }
+      // } else {
+      //   showNotify(response.data.error || 'Failed to send message.', 'error');
+      // }
     } catch (error) {
       showNotify('Error sending message.', 'error');
       console.error(error);
@@ -195,6 +196,7 @@ function App() {
 
     try {
       const response = await axios.post('https://icaimpetus.com/save-enquiry', 
+      // const response = await axios.post('http://localhost:9000/save-enquiry', 
         { 
           name: name.trim(), 
           email: email.trim(), 

@@ -329,32 +329,32 @@ app.post('/save-enquiry', async (req, res) => {
       </html>
     `;
 
-    const transporter = nodemailer.createTransport({
-      service: 'gmail',
-      auth: {
-        user: process.env.USER_EMAIL,
-        pass: process.env.EMAIL_PASS,
-      },
-    });
+    // const transporter = nodemailer.createTransport({
+    //   service: 'gmail',
+    //   auth: {
+    //     user: process.env.USER_EMAIL,
+    //     pass: process.env.EMAIL_PASS,
+    //   },
+    // });
 
     // Send confirmation to user
-    await transporter.sendMail({
-      from: `"Impetus Consulting Associates" <${process.env.USER_EMAIL}>`,
-      to: email,
+    // await transporter.sendMail({
+    //   from: `"Impetus Consulting Associates" <${process.env.USER_EMAIL}>`,
+    //   to: email,
       // cc: process.env.CC_RECEIVER_EMAIL,
-      subject: 'Demo Enquiry Received - Impetus Consulting Associates',
-      html: userEmailHtml,
-      replyTo: process.env.RECEIVER_EMAIL || process.env.USER_EMAIL
-    });
+    //   subject: 'Demo Enquiry Received - Impetus Consulting Associates',
+    //   html: userEmailHtml,
+    //   replyTo: process.env.RECEIVER_EMAIL || process.env.USER_EMAIL
+    // });
 
     // Send notification to admin
-    await transporter.sendMail({
-      from: `"ICA Enquiry System" <${process.env.USER_EMAIL}>`,
-      to: process.env.RECEIVER_EMAIL || process.env.USER_EMAIL,
-      cc: process.env.CC_RECEIVER_EMAIL,
-      subject: `🔔 New Demo Enquiry: ${name}`,
-      html: adminEmailHtml
-    });
+    // await transporter.sendMail({
+    //   from: `"ICA Enquiry System" <${process.env.USER_EMAIL}>`,
+    //   to: process.env.RECEIVER_EMAIL || process.env.USER_EMAIL,
+    //   cc: process.env.CC_RECEIVER_EMAIL,
+    //   subject: `🔔 New Demo Enquiry: ${name}`,
+    //   html: adminEmailHtml
+    // });
 
     // Success response
     res.status(201).json({
