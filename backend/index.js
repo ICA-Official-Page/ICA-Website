@@ -23,9 +23,53 @@ dbConnect();
 
 app.use(express.json());
 
+//captcha verification
+const verifyCaptcha = async (captchaToken) => {
+  try {
+    const response = await fetch(
+      "https://api.hcaptcha.com/siteverify",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: new URLSearchParams({
+          secret: process.env.HCAPTCHA_SECRET,
+          response: captchaToken,
+        }),
+      }
+    );
+
+    const result = await response.json();
+
+    return result.success === true;
+  } catch (error) {
+    console.error("hCaptcha verification failed:", error.message);
+    return false;
+  }
+};
+
 app.post('/send-mail', async (req, res) => {
   try {
-    const { name, email, subject, message } = req.body;
+    const { name, email, subject, message, captchaToken } = req.body;
+
+    // 1. Check CAPTCHA token
+    if (!captchaToken) {
+      return res.status(400).json({
+        success: false,
+        message: "Please complete the CAPTCHA.",
+      });
+    }
+
+    // 2. Verify token with hCaptcha
+    const isCaptchaValid = await verifyCaptcha(captchaToken);
+
+    if (!isCaptchaValid) {
+      return res.status(400).json({
+        success: false,
+        message: "CAPTCHA verification failed. Please try again.",
+      });
+    }
     // console.log('come ')
     if (!name || !email || !subject || !message) {
       return res.status(400).json({ error: "Please fill in all fields." });
@@ -123,11 +167,29 @@ app.post('/send-mail', async (req, res) => {
 
 app.post('/save-enquiry', async (req, res) => {
   try {
-    const { name, email, phone } = req.body;
+    const { name, email, phone, captchaToken } = req.body;
 
     // Validation - check all required fields
     if (!name || !email || !phone) {
       return res.status(400).json({ error: "Please fill in all required fields (Name, Email, Phone)." });
+    }
+
+    // 1. Check CAPTCHA token
+    if (!captchaToken) {
+      return res.status(400).json({
+        success: false,
+        message: "Please complete the CAPTCHA.",
+      });
+    }
+
+    // 2. Verify token with hCaptcha
+    const isCaptchaValid = await verifyCaptcha(captchaToken);
+
+    if (!isCaptchaValid) {
+      return res.status(400).json({
+        success: false,
+        message: "CAPTCHA verification failed. Please try again.",
+      });
     }
 
     // Email validation
@@ -329,32 +391,32 @@ app.post('/save-enquiry', async (req, res) => {
       </html>
     `;
 
-    // const transporter = nodemailer.createTransport({
-    //   service: 'gmail',
-    //   auth: {
-    //     user: process.env.USER_EMAIL,
-    //     pass: process.env.EMAIL_PASS,
-    //   },
-    // });
+    const transporter = nodemailer.createTransport({
+      service: 'gmail',
+      auth: {
+        user: process.env.USER_EMAIL,
+        pass: process.env.EMAIL_PASS,
+      },
+    });
 
     // Send confirmation to user
-    // await transporter.sendMail({
-    //   from: `"Impetus Consulting Associates" <${process.env.USER_EMAIL}>`,
-    //   to: email,
-      // cc: process.env.CC_RECEIVER_EMAIL,
-    //   subject: 'Demo Enquiry Received - Impetus Consulting Associates',
-    //   html: userEmailHtml,
-    //   replyTo: process.env.RECEIVER_EMAIL || process.env.USER_EMAIL
-    // });
+    await transporter.sendMail({
+      from: `"Impetus Consulting Associates" <${process.env.USER_EMAIL}>`,
+      to: email,
+    cc: process.env.CC_RECEIVER_EMAIL,
+      subject: 'Demo Enquiry Received - Impetus Consulting Associates',
+      html: userEmailHtml,
+      replyTo: process.env.RECEIVER_EMAIL || process.env.USER_EMAIL
+    });
 
     // Send notification to admin
-    // await transporter.sendMail({
-    //   from: `"ICA Enquiry System" <${process.env.USER_EMAIL}>`,
-    //   to: process.env.RECEIVER_EMAIL || process.env.USER_EMAIL,
-    //   cc: process.env.CC_RECEIVER_EMAIL,
-    //   subject: `🔔 New Demo Enquiry: ${name}`,
-    //   html: adminEmailHtml
-    // });
+    await transporter.sendMail({
+      from: `"ICA Enquiry System" <${process.env.USER_EMAIL}>`,
+      to: process.env.RECEIVER_EMAIL || process.env.USER_EMAIL,
+      cc: process.env.CC_RECEIVER_EMAIL,
+      subject: `🔔 New Demo Enquiry: ${name}`,
+      html: adminEmailHtml
+    });
 
     // Success response
     res.status(201).json({

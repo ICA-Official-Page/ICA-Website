@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import reactLogo from './assets/react.svg'
 // import viteLogo from '/vite.svg'
 import './App.css'
@@ -10,6 +10,7 @@ import { } from '@fortawesome/free-regular-svg-icons';
 import { faInfinity, faL } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import PageLoader from './PageLoader';
+import HCaptcha from "@hcaptcha/react-hcaptcha";
 
 function App() {
 
@@ -19,6 +20,9 @@ function App() {
   const [scrolled, setScrolled] = useState(false);
   // State for active nav link
   const [activeSection, setActiveSection] = useState('home');
+  //for captcha
+  const captchaRef = useRef(null);
+  const [captchaToken, setCaptchaToken] = useState(null);
 
   // Toggle mobile menu
   const toggleMenu = () => {
@@ -127,6 +131,11 @@ function App() {
     setLoading(true);
     const { name, email, subject, message } = formData;
 
+    if (!captchaToken) {
+      showNotify("Please complete the CAPTCHA");
+      return;
+    }
+
     if (!name || !email || !subject || !message) {
       showNotify('Please fill all fields', 'error');
       return;
@@ -140,22 +149,22 @@ function App() {
 
     try {
       // alert('come')
-      // const response = await axios.post('https://icaimpetus.com/send-mail', { name, email, subject, message }, {
-      //   // const response = await axios.post('http://localhost:9000/send-mail', { name, email, subject, message }, {
-      //   headers: {
-      //     'Content-Type': 'application/json'
-      //   },
-      //   withCredentials: true
-      // });
+      const response = await axios.post('https://icaimpetus.com/send-mail', { name, email, subject, message, captchaToken }, {
+      // const response = await axios.post('http://localhost:9000/send-mail', { name, email, subject, message, captchaToken }, {
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        withCredentials: true
+      });
       // alert('gone')
-      // if (response.status === 200) {
+      if (response.status === 200) {
         setLoading(false);
-        // showNotify(response.data.message || 'Message sent successfully!', 'success');
+        showNotify(response.data.message || 'Message sent successfully!', 'success');
         showNotify('Message sent successfully!', 'success');
         setFormData({ name: '', email: '', subject: '', message: '' }); // Reset form
-      // } else {
-      //   showNotify(response.data.error || 'Failed to send message.', 'error');
-      // }
+      } else {
+        showNotify(response.data.error || 'Failed to send message.', 'error');
+      }
     } catch (error) {
       showNotify('Error sending message.', 'error');
       console.error(error);
@@ -170,6 +179,11 @@ function App() {
     e.preventDefault();
     setEnquiryLoading(true);
     const { name, email, phone } = enquiryFormData;
+
+    if (!captchaToken) {
+      showNotify("Please complete the CAPTCHA");
+      return;
+    }
 
     // Validation
     if (!name || !email || !phone) {
@@ -195,13 +209,14 @@ function App() {
     }
 
     try {
-      const response = await axios.post('https://icaimpetus.com/save-enquiry', 
-      // const response = await axios.post('http://localhost:9000/save-enquiry', 
-        { 
-          name: name.trim(), 
-          email: email.trim(), 
-          phone: phone.trim()
-        }, 
+      const response = await axios.post('https://icaimpetus.com/save-enquiry',
+      // const response = await axios.post('http://localhost:9000/save-enquiry',
+        {
+          name: name.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          captchaToken
+        },
         {
           headers: {
             'Content-Type': 'application/json'
@@ -212,7 +227,7 @@ function App() {
 
       if (response.status === 201 && response.data.success) {
         showNotify(response.data.message || 'Demo enquiry submitted successfully!', 'success');
-        
+
         // Reset form
         setEnquiryFormData({
           name: '',
@@ -823,7 +838,16 @@ function App() {
                         required
                       />
                     </div>
-                    <button type="submit" className="btn btn-primary">Send Message</button>
+                    <div className="form-group">
+                      <HCaptcha
+                        ref={captchaRef}
+                        sitekey="edd4a22a-34b6-4892-bfb0-c542a434b884"
+                        onVerify={(token) => setCaptchaToken(token)}
+                        onExpire={() => setCaptchaToken(null)}
+                        onError={() => setCaptchaToken(null)}
+                      />
+                    </div>
+                    <button disabled={!captchaToken} type="submit" className="btn btn-primary">Send Message</button>
                   </form>
                 </div>
               </div>
@@ -944,6 +968,13 @@ function App() {
                       <span className="form-help-text">Format: 10 digits (e.g., 9876543210)</span>
                     </div>
                   </div>
+                  <HCaptcha
+                    ref={captchaRef}
+                    sitekey="edd4a22a-34b6-4892-bfb0-c542a434b884"
+                    onVerify={(token) => setCaptchaToken(token)}
+                    onExpire={() => setCaptchaToken(null)}
+                    onError={() => setCaptchaToken(null)}
+                  />
                 </div>
 
               </form>
@@ -959,10 +990,11 @@ function App() {
                 Cancel
               </button>
               <button
+                // disabled={!captchaToken}
                 type="submit"
                 form="enquiryForm"
                 className={`enquiry-submit-btn ${enquiryLoading ? 'loading' : ''}`}
-                disabled={enquiryLoading}
+                disabled={enquiryLoading && !captchaToken}
               >
                 {enquiryLoading ? 'Submitting...' : 'Submit'}
               </button>
