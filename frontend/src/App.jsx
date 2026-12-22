@@ -150,7 +150,7 @@ function App() {
     try {
       // alert('come')
       const response = await axios.post('https://icaimpetus.com/send-mail', { name, email, subject, message, captchaToken }, {
-      // const response = await axios.post('http://localhost:9000/send-mail', { name, email, subject, message, captchaToken }, {
+        // const response = await axios.post('http://localhost:9000/send-mail', { name, email, subject, message, captchaToken }, {
         headers: {
           'Content-Type': 'application/json'
         },
@@ -210,7 +210,7 @@ function App() {
 
     try {
       const response = await axios.post('https://icaimpetus.com/save-enquiry',
-      // const response = await axios.post('http://localhost:9000/save-enquiry',
+        // const response = await axios.post('http://localhost:9000/save-enquiry',
         {
           name: name.trim(),
           email: email.trim(),
@@ -312,12 +312,8 @@ function App() {
     // }
   ]);
 
-
-
-
   return (
     <>
-
       {
         loading && <PageLoader />
       }
@@ -355,7 +351,7 @@ function App() {
                 {/* <li><a href="#home" className="nav-link" onClick={handleNavLinkClick}>Home</a></li> */}
                 <li><a href="#about" className="nav-link" onClick={handleNavLinkClick}>About</a></li>
                 <li><a href="#solutions" className="nav-link" onClick={handleNavLinkClick}>Solutions</a></li>
-                <li><a href="#team" className="nav-link" onClick={handleNavLinkClick}>Team</a></li>
+                {/* <li><a href="#team" className="nav-link" onClick={handleNavLinkClick}>Team</a></li> */}
                 <li><a href="#contact" className="nav-link" onClick={handleNavLinkClick}>Contact</a></li>
                 {/* <li>
                   <a href="./img/demo_ppt.pdf" style={{ padding: '0.45rem 1.5rem' }} class="btn btn-primary">Book a Demo</a>
@@ -630,7 +626,7 @@ function App() {
           </section>
 
           {/* <!-- Team Section --> */}
-          <section id="team" class="team">
+          {/* <section id="team" class="team">
             <div class="container">
               <div class="section-header">
                 <h2 class="section-title">Our Leadership Team</h2>
@@ -667,57 +663,7 @@ function App() {
 
               </div>
 
-              {/* <!-- Advisory Panel --> */}
-              {/* <div class="advisory-section">
-                <h3>Our Advisory Panel</h3>
-                <div className={`advisory-card ${expandAdvisor ? 'expanded' : ''}`}>
-                  <div class="advisor-photo">
-                    <img src="./img/Mala_mam.jpeg" alt="advisor" style={{ height: '120px', width: '120px', borderRadius: '50%' }} />
-                  </div>
-                  <div class="advisor-info">
-                    <h4>Dr. Mala Airun</h4>
-                    <p class="advisor-role">Clinical Director & Healthcare Strategist</p>
-                    <p>Graduate of SMS Medical College, Jaipur, with extensive experience in hospital
-                      administration, clinical governance, and strategic planning.</p>
-                    {expandAdvisor && (
-                      <div className='advisor-expanded-content'>
-                        <p><b>Clinical Director &amp; Healthcare Strategist</b></p>
-                        <p>Dr. Mala Airun is a highly respected healthcare leader with extensive experience as a <b>Clinical
-                          Director</b> and <b>hospital operations strategist</b>. A graduate of <b>SMS Medical College, Jaipur</b>, she
-                          has built a distinguished career in the <b>hospital and healthcare industry</b>, excelling in
-                          <b>operations management, clinical governance, and strategic planning</b>.</p>
-                        <p>Her expertise spans across:
-                          <li>Hospital Administration &amp; Operations Management</li>
-                          <li>Strategic Healthcare Planning &amp; Policy Implementation</li>
-                          <li>Quality Assurance and Patient Safety in Hospitals</li>
-                          <li>Training &amp; Mentorship of Healthcare Professionals</li>
-                        </p>
-                        <hr />
-                        <p>With a proven track record of leading large healthcare teams and driving efficiency in
-                          hospital ecosystems, Dr. Mala provides invaluable guidance to Impetus Consulting. Her
-                          insights help us design <b>AI-driven hospital solutions, patient management systems, and
-                            quality tools</b> that are not only technologically advanced but also clinically relevant and
-                          compliant with industry standards.</p>
-                        <p>By combining her <b>clinical expertise and administrative acumen</b>, Dr. Mala ensures that
-                          Impetus products meet the dual goals of <b>operational excellence and patient-centric care</b>.</p>
-                        <p><b>Guiding Us Towards Smarter Healthcare</b>
-                          Our Advisory Panel acts as a bridge between <b>medical excellence and technological
-                            innovation</b>. With experts like <b>Dr. Mala Airun</b>, we are constantly refining our solutions to
-                          ensure that they add real value to hospitals, clinics, and healthcare professionals across
-                          India.</p>
-                      </div>
-                    )}
-                    <div className='advisor-viewmore'>
-                      <button className='btn btn-outline'
-                        onClick={() => setExpandAdvisor(!expandAdvisor)}
-                      >
-                        {expandAdvisor ? 'View Less' : 'View More'}
-                      </button>
-                    </div>
-                  </div>
-
-                </div>
-              </div> */}
+              
 
 
 
@@ -739,7 +685,7 @@ function App() {
               )}
 
             </div>
-          </section>
+          </section> */}
 
           {/* <!-- Contact Section --> */}
           <section id="contact" class="contact">
